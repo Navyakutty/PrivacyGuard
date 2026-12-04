@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrivacyGuard 3.0 | Personal Data Protection</title>
+  <link rel="icon" type="image/png" href="/assets/privacyguard-guardian-shield.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="dark">
+
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-visual">
+      <div class="auth-brand"><img src="/assets/privacyguard-logo-lockup.png" alt="PrivacyGuard Guardian Shield logo and wordmark"></div>
+      <div class="auth-visual-copy"><div class="eyebrow">PERSONAL DATA DISCOVERY & PROTECTION</div><h1>Make data privacy<br><span>visible and actionable.</span></h1><p>Discover sensitive information, understand exposure, and manage protection workflows from one workspace.</p></div>
+      <div class="auth-visual-foot"><span>SCAN · ANALYSE · PROTECT</span><span>PRIVACYGUARD 3.0</span></div>
+    </div>
+    <div class="auth-panel-wrap"><div class="auth-panel">
+      <div class="auth-mobile-brand"><img src="/assets/privacyguard-guardian-shield.png" alt=""> Privacy<strong>Guard</strong></div>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-tab="login">Login</button><button type="button" class="auth-tab" data-auth-tab="register">Create account</button></div>
+      <div id="loginPane"><div class="eyebrow">WELCOME BACK</div><h2>Sign in to your workspace</h2><p class="auth-subtitle">Continue protecting and monitoring your data.</p>
+        <form id="loginForm" class="auth-form"><label>Email address<input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"></label><button class="primary-btn full-btn" type="submit">Login to PrivacyGuard →</button><div class="inline-message" id="loginMessage"></div><button type="button" class="text-button" id="forgotPasswordButton">Forgot password?</button></form>
+        <p class="auth-switch">New to PrivacyGuard? <button type="button" data-auth-tab="register">Create an account</button></p>
+      </div>
+      <div id="forgotPane" hidden><div class="eyebrow">ACCOUNT RECOVERY</div><h2>Reset your password</h2><p class="auth-subtitle">Answer the recovery question you created when registering.</p><form id="forgotForm" class="auth-form"><label>Email address<input id="forgotEmail" type="email" required autocomplete="email"></label><button class="primary-btn full-btn" type="submit">Find recovery question</button><div id="forgotMessage" class="inline-message"></div></form><form id="resetForm" class="auth-form" hidden><label>Your recovery question<input id="recoveryQuestionDisplay" readonly></label><label>Recovery answer<input id="resetRecoveryAnswer" type="password" required autocomplete="off"></label><label>New password<input id="resetPassword" type="password" minlength="10" required autocomplete="new-password"></label><button class="primary-btn full-btn" type="submit">Reset password</button><div id="resetMessage" class="inline-message"></div></form><p class="auth-switch"><button type="button" id="backToLogin">Back to login</button></p></div>
+      <div id="registerPane" hidden><div class="eyebrow">GET STARTED</div><h2>Create your account</h2><p class="auth-subtitle">Set up your private PrivacyGuard workspace.</p>
+        <form id="registerForm" class="auth-form"><label>Full name<input id="registerName" autocomplete="name" minlength="2" maxlength="80" required placeholder="Your name"></label><label>Email address<input id="registerEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<input id="registerPassword" type="password" autocomplete="new-password" minlength="10" required placeholder="At least 10 characters"></label><label>Confirm password<input id="registerConfirm" type="password" autocomplete="new-password" required placeholder="Re-enter password"></label><div class="recovery-setup"><strong>Account recovery question</strong><small>Choose a question only you can answer. Avoid answers that others can easily guess.</small><label>Your question<input id="registerRecoveryQuestion" maxlength="160" required placeholder="Example: What was the name of my first school?"></label><label>Your answer<input id="registerRecoveryAnswer" type="password" minlength="3" maxlength="100" required autocomplete="off" placeholder="Enter a private answer"></label></div><button class="primary-btn full-btn" type="submit">Create account →</button><div class="inline-message" id="registerMessage"></div></form>
+        <p class="auth-switch">Already registered? <button type="button" data-auth-tab="login">Login</button></p>
+      </div>
+      <p class="auth-disclaimer">Student prototype · Use synthetic demo data only.</p>
+    </div></div>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><img src="/assets/privacyguard-guardian-shield.png" alt="PrivacyGuard Guardian Shield"></div>
+        <div><div class="brand-name">Privacy<span>Guard</span></div><div class="brand-caption">DATA PROTECTION PLATFORM</div></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link" data-page="scanner"><span class="nav-icon">⌕</span>PII Scanner</button>
+        <button class="nav-link" data-page="risk"><span class="nav-icon">◈</span>Risk Analyzer</button>
+        <button class="nav-link" data-page="masking"><span class="nav-icon">▧</span>Data Masking</button>
+        <button class="nav-link" data-page="requests"><span class="nav-icon">↗</span>Deletion Requests</button>
+        <button class="nav-link" data-page="audit"><span class="nav-icon">≋</span>Audit Logs</button>
+
+        <div class="nav-group-label">INTELLIGENCE</div>
+        <button class="nav-link" data-page="alerts"><span class="nav-icon">⚠</span>Exposure Alerts</button>
+        <button class="nav-link" data-page="heatmap"><span class="nav-icon">▦</span>Risk Heatmap</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▤</span>Security Reports</button>
+        <button class="nav-link" data-page="assistant"><span class="nav-icon">✦</span>Privacy Assistant</button>
+        <div class="nav-group-label">WORKSPACE TOOLS</div>
+        <button class="nav-link" data-page="incidents"><span class="nav-icon">⚑</span>Incident Response</button>
+        <button class="nav-link" data-page="notifications"><span class="nav-icon">♢</span>Notifications</button>
+        <button class="nav-link" data-page="history"><span class="nav-icon">◷</span>Scan History</button>
+        <button class="nav-link" data-page="exports"><span class="nav-icon">⇩</span>Export Center</button>
+        <div class="nav-group-label">PERSONALIZATION</div>
+        <button class="nav-link" data-page="themes"><span class="nav-icon">◐</span>Themes</button>
+        <button class="nav-link" data-page="profile"><span class="nav-icon">◎</span>My Profile</button>
+        <button class="nav-link" data-page="security"><span class="nav-icon">⌑</span>Account Security</button>
+        <button class="nav-link admin-only" data-page="admin" hidden><span class="nav-icon">♜</span>Admin Dashboard</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-card"><div class="secure-icon">✦</div><strong>Privacy matters.</strong><p>Discover, understand and protect personal data.</p></div>
+        <div class="profile"><div class="avatar" id="sidebarAvatar">PG</div><div><strong>PrivacyGuard</strong><small>Demo workspace</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="environment"><i></i> SECURE WORKSPACE</span><button class="icon-button" id="themeToggle" title="Switch theme">☼</button><button class="icon-button" id="logoutButton" title="Log out">↪</button><div class="top-avatar" id="topAvatar">PG</div></div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading"><div><div class="eyebrow">OVERVIEW</div><h1>Good evening, <span id="greetingName">there.</span></h1><p>Here's your personal data protection overview.</p></div><button class="primary-btn" data-go="scanner">＋ Scan a file</button></div>
+          <div class="notice"><span class="notice-icon">✦</span><div><strong>Welcome to PrivacyGuard</strong><p>Your central workspace to discover, analyse and protect personal information.</p></div><button class="notice-close" aria-label="Dismiss">×</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Privacy score</span><span class="stat-icon cyan">✓</span></div><div class="stat-value" id="statCompliance">—</div><div class="stat-foot">Latest project-defined score / 100</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Total files scanned</span><span class="stat-icon purple">▤</span></div><div class="stat-value" id="statFiles">0</div><div class="stat-foot"><span class="trend">↗ 12%</span> <span>from last week</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>PII items detected</span><span class="stat-icon blue">⌕</span></div><div class="stat-value" id="statPii">0</div><div class="stat-foot"><span class="muted">Across scanned files</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>High-risk files</span><span class="stat-icon pink">⚠</span></div><div class="stat-value" id="statHigh">00</div><div class="stat-foot"><span class="risk-text">Needs attention</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Files masked</span><span class="stat-icon green">▣</span></div><div class="stat-value" id="statMasked">0</div><div class="stat-foot"><span class="trend">Protected</span> <span>files</span></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h3>PII distribution</h3><p>Detected personal information by category</p></div><span class="period-pill">All files</span></div><div class="chart-wrap"><canvas id="piiChart"></canvas></div><div class="chart-legend"><span><i class="legend-dot purple-dot"></i> Email</span><span><i class="legend-dot blue-dot"></i> Phone</span><span><i class="legend-dot pink-dot"></i> Names</span><span><i class="legend-dot cyan-dot"></i> ID numbers</span></div></article>
+            <article class="panel risk-panel"><div class="panel-heading"><div><h3>Risk overview</h3><p>File privacy risk levels</p></div><button class="text-btn" data-go="risk">View details →</button></div><div class="risk-content"><div class="donut-wrap"><canvas id="riskChart"></canvas><div class="donut-center"><strong>24</strong><small>Files</small></div></div><div class="risk-legend"><div><i class="risk-dot high"></i><span>High / Critical</span><strong id="riskHighCount">0</strong></div><div><i class="risk-dot medium"></i><span>Moderate</span><strong id="riskMediumCount">0</strong></div><div><i class="risk-dot low"></i><span>Low</span><strong id="riskLowCount">0</strong></div></div></div></article>
+          </div>
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Risk level breakdown</h3><p>Number of saved scans by risk level</p></div><span class="period-pill">Live data</span></div><div class="chart-wrap"><canvas id="riskBarChart"></canvas></div></article>
+          <article class="panel table-panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Latest actions in your workspace</p></div><button class="text-btn" data-go="audit">View all activity →</button></div><div class="table-scroll"><table><thead><tr><th>ACTIVITY</th><th>FILE / REFERENCE</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="recentActivity"></tbody></table></div></article>
+          <div class="disclaimer">Workspace metrics are calculated from actions recorded in this installation. A new database starts at zero.</div>
+        </section>
+
+        <section class="page" id="page-scanner">
+          <div class="page-heading"><div><div class="eyebrow">DISCOVER</div><h1>Smart PII <span>Scanner</span></h1><p>Upload a file to discover personal information inside it.</p></div></div>
+          <div class="two-column">
+            <article class="panel upload-panel"><div class="panel-heading"><div><h3>Upload your file</h3><p>Supported formats: CSV and TXT</p></div><span class="stat-icon purple">⇧</span></div>
+              <label class="drop-zone" id="dropZone"><input type="file" id="fileInput" accept=".csv,.txt"><span class="upload-symbol">⇧</span><strong>Drag and drop your file here</strong><span>or <u>browse files</u> from your device</span><small>CSV or TXT · Maximum 5 MB</small></label>
+              <div class="selected-file" id="selectedFile"><span class="file-symbol">▤</span><div><strong id="fileName">sample.csv</strong><small id="fileSize">Ready to scan</small></div><button id="removeFile">×</button></div>
+              <button class="primary-btn full-btn" id="scanButton">Start PII scan <span>→</span></button>
+              <div class="inline-message" id="scanMessage"></div>
+            </article>
+            <article class="panel"><div class="panel-heading"><div><h3>What we look for</h3><p>Personal information categories</p></div></div>
+              <div class="category-list"><div class="category-item"><span class="category-icon purple">＠</span><div><strong>Email addresses</strong><small>Example: name@example.com</small></div><span class="category-tag">EMAIL</span></div><div class="category-item"><span class="category-icon blue">☎</span><div><strong>Phone numbers</strong><small>Contact number patterns</small></div><span class="category-tag">PHONE</span></div><div class="category-item"><span class="category-icon pink">♙</span><div><strong>Personal names</strong><small>Where identifiable by configured rules</small></div><span class="category-tag">NAME</span></div><div class="category-item"><span class="category-icon cyan">▤</span><div><strong>ID-like numbers</strong><small>Configured identification patterns</small></div><span class="category-tag">ID</span></div></div>
+            </article>
+          </div>
+          <article class="panel results-panel"><div class="panel-heading"><div><h3>Scan results</h3><p>Detected information will appear here</p></div><span class="status-pill neutral" id="scanStatus">Awaiting scan</span></div><div id="scanResults" class="empty-state"><div class="empty-icon">⌕</div><strong>No scan results yet</strong><p>Upload a CSV or TXT file and start scanning to see detected PII.</p></div></article>
+        </section>
+
+        <section class="page" id="page-risk">
+          <div class="page-heading"><div><div class="eyebrow">ASSESS</div><h1>Privacy Risk <span>Analyzer</span></h1><p>Understand the level of personal data exposure in your files.</p></div></div>
+          <div class="risk-summary-grid"><article class="panel score-card"><div class="eyebrow">LATEST FILE RISK SCORE</div><div class="score-line"><strong id="riskScore">—</strong><span>/ 100</span><span class="status-pill neutral" id="riskLevel">Awaiting scan</span></div><div class="progress"><span id="riskProgress" style="width:0%"></span></div><p id="riskExplanation">Scan a CSV or TXT file to calculate its project risk indicator.</p></article><article class="panel score-card"><div class="eyebrow">FINDINGS IN LATEST SCAN</div><div class="big-number" id="riskTotalFindings">0</div><p id="riskCategoryCount">0 categories detected</p><div class="mini-bars" id="riskMiniBars"><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i></div></article></div>
+          <article class="panel score-panel"><div><div class="eyebrow">PROJECT-DEFINED PRIVACY SCORE</div><h2><span id="riskComplianceScore">—</span><small>/ 100</small></h2><p>Calculated as 100 minus the scanner risk score. This is not official compliance certification.</p></div></article>
+          <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><h3>Privacy exposure map</h3><p>Findings grouped by file row, column or text line</p></div></div><div class="exposure-list" id="exposureList"><div class="empty-state">No scan exposure data yet. Scan a file to populate this view.</div></div></article><article class="panel"><div class="panel-heading"><div><h3>Recommended actions</h3><p>Generated from the latest scan result</p></div></div><div class="recommendations" id="riskRecommendations"><div><span>01</span><p><strong>Scan a file</strong><small>Recommendations will appear after analysis.</small></p></div></div></article></div>
+          <div class="disclaimer">The risk score is a transparent project prioritisation indicator, not a validated security standard or legal compliance assessment. <span id="riskLimitations"></span></div>
+          <div class="disclaimer">Risk scores and thresholds are illustrative project rules, not official legal risk ratings.</div>
+        </section>
+
+        <section class="page" id="page-masking">
+          <div class="page-heading"><div><div class="eyebrow">PROTECT</div><h1>Automatic Data <span>Masking</span></h1><p>Replace detected personal information with masked values.</p></div></div>
+          <div class="two-column"><article class="panel"><div class="panel-heading"><div><h3>Mask a scanned CSV</h3><p>Run a scan first, then generate a protected copy of that CSV.</p></div><span class="stat-icon green">▣</span></div><div class="compare-box"><div class="compare-label">MASKING MODE</div><select id="maskMode" class="filter-select"><option value="partial">Partial masking – retain limited characters</option><option value="redact">Full redaction – replace detected values</option></select><div class="compare-arrow">↓</div><div class="safe-note">The original upload is not modified. The masked copy is generated for download.</div></div><button class="primary-btn full-btn" id="maskFileButton" disabled>Mask latest scanned CSV →</button><div class="inline-message" id="maskMessage">Scan a CSV file first to enable masking.</div></article><article class="panel"><div class="panel-heading"><div><h3>Masking summary</h3><p>Activity recorded in this workspace</p></div></div><div class="mask-stat"><span>Files masked</span><strong id="maskedFilesCount">0</strong></div><div class="mask-stat"><span>Latest scan findings</span><strong id="maskFindingsCount">0</strong></div><div class="mask-stat"><span>Original files modified</span><strong class="success-text">0</strong></div><div class="safe-note">✓ Masking creates a separate CSV download. TXT file masking is not supported by this version.</div></article></div>
+        </section>
+
+        <section class="page" id="page-requests">
+          <div class="page-heading"><div><div class="eyebrow">MANAGE</div><h1>Deletion <span>Requests</span></h1><p>Create and track personal data-related requests.</p></div><button class="primary-btn" id="newRequestBtn">＋ New request</button></div>
+          <div class="stats-grid three-stats"><article class="stat-card"><div class="stat-top"><span>Total requests</span><span class="stat-icon purple">↗</span></div><div class="stat-value" id="totalRequests">0</div><div class="stat-foot">All submitted requests</div></article><article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon pink">◷</span></div><div class="stat-value" id="pendingRequests">0</div><div class="stat-foot">Awaiting review</div></article><article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="completedRequests">0</div><div class="stat-foot">Marked as completed</div></article></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Request history</h3><p>Track submitted requests and their status</p></div></div><div class="table-scroll"><table><thead><tr><th>REQUEST ID</th><th>REQUEST DETAILS</th><th>SUBMITTED</th><th>STATUS</th></tr></thead><tbody id="requestTable"><tr><td colspan="4">Loading requests…</td></tr></tbody></table></div></article>
+          <article class="panel request-form-panel" id="requestFormPanel"><div class="panel-heading"><div><h3>Create a request</h3><p>Requests are saved in the PrivacyGuard database for tracking. Submission does not automatically delete data from external systems.</p></div></div><form id="requestForm" class="request-form"><label>Requester name<input id="requesterName" required placeholder="Enter name"></label><label>Email address<input id="requesterEmail" type="email" required placeholder="name@example.com"></label><label>Request type<select id="requestType"><option>Data Deletion</option><option>Data Correction</option><option>Data Access</option><option>Full Data Deletion</option><option>Partial Data Deletion</option><option>Account Deletion</option><option>Data Erasure</option></select></label><label class="wide">Description<textarea id="requestDescription" required placeholder="Describe your request..."></textarea></label><button class="primary-btn" type="submit">Submit request →</button><span class="inline-message" id="requestMessage"></span></form></article>
+        </section>
+
+        <section class="page" id="page-audit">
+          <div class="page-heading"><div><div class="eyebrow">MONITOR</div><h1>Security Audit <span>Logs</span></h1><p>A timeline of important actions in your workspace.</p></div><span class="status-pill neutral">Database activity</span></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Activity history</h3><p>Recent events recorded by PrivacyGuard</p></div><select class="filter-select" id="auditFilter"><option value="all">All activities</option><option value="Scan">Scans</option><option value="Mask">Masking</option><option value="Request">Requests</option></select></div><div class="table-scroll"><table><thead><tr><th>ACTIVITY</th><th>DESCRIPTION</th><th>REFERENCE</th><th>DATE & TIME</th></tr></thead><tbody id="auditTable"></tbody></table></div></article>
+          <div class="disclaimer">Audit entries are generated by actions recorded in this workspace. Request records are retained in the configured database.</div>
+        </section>
+
+        <section class="page" id="page-alerts">
+          <div class="page-heading"><div><div class="eyebrow">MONITOR</div><h1>Exposure <span>Alerts</span></h1><p>High-risk notifications generated from your own scan results.</p></div></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Alert centre</h3><p>Review alerts and mark them as read.</p></div></div><div id="alertsList" class="feature-list"><div class="empty-state">No alerts yet. Scan a synthetic sample file to generate alerts.</div></div></article>
+        </section>
+        <section class="page" id="page-heatmap">
+          <div class="page-heading"><div><div class="eyebrow">VISUALIZE</div><h1>PII Risk <span>Heatmap</span></h1><p>Locations and categories contributing to the latest scan exposure.</p></div></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Latest scan exposure</h3><p>Heatmap is based on detected row, column or line locations.</p></div></div><div id="heatmapGrid" class="heatmap-grid"><div class="empty-state">Scan a file to populate the heatmap.</div></div></article>
+        </section>
+        <section class="page" id="page-reports">
+          <div class="page-heading"><div><div class="eyebrow">EXPORT</div><h1>Security <span>Reports</span></h1><p>Generate a PDF summary from saved scan results.</p></div></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Available scan reports</h3><p>Each report contains scan metrics, risk assessment and recommendations.</p></div></div><div class="table-scroll"><table><thead><tr><th>FILE</th><th>FINDINGS</th><th>RISK</th><th>DATE</th><th>REPORT</th></tr></thead><tbody id="reportsTable"><tr><td colspan="5">No scans yet.</td></tr></tbody></table></div></article>
+        </section>
+        <section class="page" id="page-assistant">
+          <div class="page-heading"><div><div class="eyebrow">GUIDANCE</div><h1>Privacy <span>Assistant</span></h1><p>Ask about scan results, PII detection, masking and privacy risk scores.</p></div></div>
+          <article class="panel assistant-panel"><div id="assistantMessages" class="assistant-messages"><div class="assistant-message">Hi! I can explain how PrivacyGuard works and what your scan results mean. Ask me a question below.</div></div><div class="assistant-language"><label for="assistantLanguage">Language</label><select id="assistantLanguage"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option></select></div><form id="assistantForm" class="assistant-form"><input id="assistantInput" maxlength="1000" placeholder="Ask about PII detection, masking or privacy risks..." required><button class="primary-btn" type="submit">Ask →</button></form><p class="disclaimer">This is a rule-based project assistant, not a general AI model or legal advisor.</p></article>
+        </section>
+
+        <section class="page" id="page-notifications">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE TOOLS</div><h1>Notification <span>Center</span></h1><p>Review exposure and workspace activity notifications.</p></div><button class="secondary-btn" id="refreshNotifications">Refresh</button></div>
+          <article class="panel"><div id="notificationList" class="feature-list"><div class="empty-state">Loading notifications…</div></div></article>
+        </section>
+        <section class="page" id="page-history">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE TOOLS</div><h1>Scan <span>History</span></h1><p>Search and review previous file scans saved to your account.</p></div></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Your saved scans</h3><p>Only your account's scan metadata is shown.</p></div><input id="historySearch" class="filter-select" placeholder="Search file name…"></div><div class="table-scroll"><table><thead><tr><th>FILE</th><th>FINDINGS</th><th>PRIVACY SCORE</th><th>RISK</th><th>DATE</th></tr></thead><tbody id="historyTable"></tbody></table></div></article>
+        </section>
+        <section class="page" id="page-exports">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE TOOLS</div><h1>Data Export <span>Center</span></h1><p>Download CSV summaries of your own workspace records.</p></div></div>
+          <div class="feature-grid">
+            <article class="panel export-card"><h3>Scan History</h3><p>File names, finding totals, privacy scores and dates.</p><div class="export-actions"><button class="primary-btn" data-export="scans">CSV ↓</button><button class="secondary-btn" data-export-pdf="scans">PDF ↓</button></div></article>
+            <article class="panel export-card"><h3>Exposure Alerts</h3><p>Alert summaries, severity and read status.</p><div class="export-actions"><button class="primary-btn" data-export="alerts">CSV ↓</button><button class="secondary-btn" data-export-pdf="alerts">PDF ↓</button></div></article>
+            <article class="panel export-card"><h3>Audit Logs</h3><p>Recorded activity and timestamps.</p><div class="export-actions"><button class="primary-btn" data-export="audit">CSV ↓</button><button class="secondary-btn" data-export-pdf="audit">PDF ↓</button></div></article>
+            <article class="panel export-card"><h3>Deletion Requests</h3><p>Request identifiers, types, statuses and timestamps.</p><div class="export-actions"><button class="primary-btn" data-export="requests">CSV ↓</button><button class="secondary-btn" data-export-pdf="requests">PDF ↓</button></div></article>
+            <article class="panel export-card"><h3>Incident Records</h3><p>Incident severity, status and response history.</p><div class="export-actions"><button class="primary-btn" data-export="incidents">CSV ↓</button><button class="secondary-btn" data-export-pdf="incidents">PDF ↓</button></div></article>
+          </div>
+          <p class="disclaimer">Exports contain workspace metadata and records. Review files before sharing them.</p>
+        </section>
+        <section class="page" id="page-incidents">
+          <div class="page-heading"><div><div class="eyebrow">RESPONSE WORKSPACE</div><h1>Incident <span>Response</span></h1><p>Record a privacy or security issue, assign its severity and track it until it is resolved.</p></div><button class="secondary-btn" id="refreshIncidents" type="button">Refresh</button></div>
+          <div class="stats-grid incident-summary" id="incidentSummary">
+            <div class="stat-card"><div class="stat-top">Total incidents</div><div class="stat-value" id="incidentTotal">0</div></div>
+            <div class="stat-card"><div class="stat-top">Open / in progress</div><div class="stat-value" id="incidentActive">0</div></div>
+            <div class="stat-card"><div class="stat-top">Resolved</div><div class="stat-value" id="incidentResolved">0</div></div>
+          </div>
+          <article class="panel incident-create-panel">
+            <div class="panel-heading"><div><h3>Report a new incident</h3><p>Use a short title and explain what happened. Do not enter real personal data.</p></div></div>
+            <form id="incidentForm" class="request-form incident-form">
+              <label class="wide">Incident title<input id="incidentTitle" required minlength="3" maxlength="120" placeholder="Example: Sensitive data found in an unprotected file"></label>
+              <label>Severity<select id="incidentSeverity"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select><small>Choose Critical for an urgent issue that needs immediate attention.</small></label>
+              <label>Description<textarea id="incidentDescription" rows="3" maxlength="1000" placeholder="What happened? Which file or process was affected? What action has already been taken?"></textarea><small>Optional. Use demo details only.</small></label>
+              <div class="wide incident-form-actions"><button class="primary-btn" id="createIncidentButton" type="submit">Create incident</button><span class="small-note">New incidents start with the status “Open”.</span></div>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="panel-heading incident-list-heading"><div><h3>Incident register</h3><p>Update each incident as the response progresses.</p></div><div class="incident-filters"><select id="incidentStatusFilter" class="filter-select" aria-label="Filter by status"><option value="all">All statuses</option><option>Open</option><option>Investigating</option><option>Contained</option><option>Resolved</option></select><select id="incidentSeverityFilter" class="filter-select" aria-label="Filter by severity"><option value="all">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></div></div>
+            <div id="incidentList" aria-live="polite"><div class="empty-state">Loading incidents…</div></div>
+          </article>
+        </section>
+        <section class="page" id="page-themes">
+          <div class="page-heading"><div><div class="eyebrow">PERSONALIZATION</div><h1>Theme <span>Studio</span></h1><p>Choose a colour family. Switching mode keeps the matching light or dark palette.</p></div></div>
+          <div class="theme-mode-row"><button class="theme-mode active" data-mode="dark">☾ Dark mode</button><button class="theme-mode" data-mode="light">☼ Light mode</button></div>
+          <div class="theme-grid">
+            <button class="theme-card" data-family="violet"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Midnight Violet / Lavender</strong><small>Violet accents · calm and focused</small></button>
+            <button class="theme-card" data-family="ocean"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Ocean Blue / Sky Blue</strong><small>Blue and cyan · clear and modern</small></button>
+            <button class="theme-card" data-family="emerald"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Emerald / Mint</strong><small>Green accents · balanced and fresh</small></button>
+            <button class="theme-card" data-family="crimson"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Crimson / Rose</strong><small>Rose accents · bold and warm</small></button>
+            <button class="theme-card" data-family="graphite"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Graphite / Silver</strong><small>Silver accents · minimal and neutral</small></button>
+            <button class="theme-card" data-family="aurora"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Aurora</strong><small>Teal and cosmic purple</small></button>
+            <button class="theme-card" data-family="cyber"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Cyber Neon</strong><small>Electric blue and neon green</small></button>
+            <button class="theme-card" data-family="sunset"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Sunset</strong><small>Peach and warm coral</small></button>
+            <button class="theme-card" data-family="arctic"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Arctic</strong><small>Icy blue and silver</small></button>
+            <button class="theme-card" data-family="royal"><span class="theme-swatches"><i></i><i></i><i></i></span><strong>Royal</strong><small>Indigo and gold</small></button>
+          </div>
+          <div class="theme-preview panel"><div><span class="eyebrow">LIVE PREVIEW</span><h3 id="themePreviewTitle">Midnight Violet</h3><p>Your dashboard panels, navigation and accents update together.</p></div><div class="preview-mini"><b>Privacy score</b><strong>92 / 100</strong><span>Protected workspace</span></div></div>
+        </section>
+        <section class="page" id="page-profile">
+          <div class="page-heading"><div><div class="eyebrow">PERSONALIZATION</div><h1>My <span>Profile</span></h1><p>Manage the details associated with your PrivacyGuard account.</p></div></div>
+          <article class="panel"><div class="avatar-editor"><img id="profileAvatarPreview" src="/assets/privacyguard-guardian-shield.png" alt="Profile picture"><div><label>Profile picture<input id="profileAvatarInput" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="secondary-btn" id="removeAvatarButton" type="button">Remove picture</button><small>PNG, JPG or WebP · maximum 2 MB</small></div></div><form id="profileForm" class="request-form"><label>Full name<input id="profileName" required maxlength="80"></label><label>Email address<input id="profileEmail" type="email" required maxlength="180" readonly></label><label>Account created<input id="profileCreated" disabled></label><label>Account role<input id="profileRole" disabled></label><button class="primary-btn" type="submit">Save profile changes →</button><span class="inline-message" id="profileMessage"></span></form></article>
+          <article class="panel danger-panel"><div class="panel-heading"><div><h3>Delete account</h3><p>This permanently deletes your account and its saved workspace records from this database.</p></div></div><label>Confirm password<input id="deleteAccountPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></label><button class="danger-btn" id="deleteAccountButton">Delete my account</button></article>
+        </section>
+        <section class="page" id="page-security">
+          <div class="page-heading"><div><div class="eyebrow">PERSONALIZATION</div><h1>Account <span>Security</span></h1><p>Update your password, configure authenticator verification and review sessions.</p></div></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Change password</h3><p>Use a unique password with at least 10 characters.</p></div></div><form id="passwordForm" class="request-form"><label>Current password<input id="currentPassword" type="password" required autocomplete="current-password"></label><label>New password<input id="newPassword" type="password" required minlength="10" autocomplete="new-password"></label><button class="primary-btn" type="submit">Update password →</button><span id="passwordMessage" class="inline-message"></span></form></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Password recovery question</h3><p>Set or update the question used if you forget your password. Your answer is stored as a secure password hash.</p></div></div><form id="accountRecoveryForm" class="request-form"><label>Current password<input id="recoveryCurrentPassword" type="password" required autocomplete="current-password"></label><label>Recovery question<input id="accountRecoveryQuestion" maxlength="160" required placeholder="A question only you can answer"></label><label>Recovery answer<input id="accountRecoveryAnswer" type="password" minlength="3" maxlength="100" required autocomplete="off"></label><button class="primary-btn" type="submit">Save recovery question →</button><span id="accountRecoveryMessage" class="inline-message"></span></form><p class="disclaimer">Security questions are weaker than verified email recovery. Choose a unique answer that is not public or easy to guess.</p></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Two-factor authentication</h3><p>Authenticator-app TOTP with one-time recovery codes.</p></div><span id="mfaStatus" class="status-pill neutral">Not enabled</span></div><div class="mfa-actions"><button class="secondary-btn" id="mfaSetup">Set up authenticator</button><div id="mfaSetupPanel" hidden><p>1. Add this secret manually in your authenticator app:</p><code id="mfaSecret"></code><p>2. Enter the current 6-digit code from the app:</p><input id="mfaCode" inputmode="numeric" maxlength="6" placeholder="000000"><button class="primary-btn" id="mfaEnable">Verify and enable</button></div><div id="recoveryPanel" hidden><p><strong>Save these recovery codes somewhere safe.</strong> Each code is for one-time emergency account recovery.</p><pre id="recoveryCodes"></pre></div><div id="mfaDisablePanel" hidden><input id="mfaDisablePassword" type="password" placeholder="Confirm account password"><button class="secondary-btn" id="mfaDisable">Turn off 2FA</button></div></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Active sessions</h3><p>Sign out sessions you no longer recognise.</p></div></div><div id="sessionList" class="feature-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Recent login activity</h3><p>Successful and unsuccessful sign-in attempts for this account.</p></div></div><div id="loginActivityList" class="feature-list"></div></article>
+          <p class="disclaimer">Two-factor setup requires a compatible authenticator app. Keep recovery codes private. This prototype does not provide email or SMS verification.</p>
+        </section>
+        <section class="page" id="page-admin">
+          <div class="page-heading"><div><div class="eyebrow">ADMINISTRATION</div><h1>Admin <span>Dashboard</span></h1><p>Manage account roles and review high-level workspace totals.</p></div></div>
+          <div class="stats-grid admin-stats" id="adminStats"></div>
+          <article class="panel"><div class="panel-heading"><div><h3>User management</h3><p>Only the first registered account is automatically assigned administrator role.</p></div></div><div class="table-scroll"><table><thead><tr><th>USER</th><th>EMAIL</th><th>ROLE</th><th>2FA</th><th>JOINED</th></tr></thead><tbody id="adminUsers"></tbody></table></div></article>
+          <p class="disclaimer">Admin access is role-gated by the server. Administrators can manage account roles but cannot browse other users' uploaded file contents.</p>
+        </section>
+      </div>
+      <footer class="footer"><span>© 2026 PrivacyGuard 3.0</span><span>Discover · Analyse · Protect</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
